@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="جشنواره ققنوس">
+  <title>جشنواره ققنوس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script async src="https://tally.so/widgets/embed.js"></script>
+  <style>
+    :root { color-scheme: dark; --bg:#050505; --white:#f5f5f5; --muted:#a7a7a7; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:var(--bg); }
+    body {
+      min-height:100svh; overflow-x:hidden; color:var(--white);
+      font-family:"Vazirmatn",Tahoma,sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 39%, rgba(255,91,26,.105), transparent 34%),
+        radial-gradient(ellipse at 50% 70%, rgba(255,255,255,.035), transparent 42%),
+        #050505;
+    }
+    .page {
+      min-height:100svh; width:100%; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; padding:24px 18px 30px;
+      position:relative; isolation:isolate;
+    }
+    .page::before {
+      content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
+      opacity:.16; background-image:radial-gradient(rgba(255,255,255,.28) .55px,transparent .55px);
+      background-size:5px 5px; mask-image:linear-gradient(transparent,black 24%,black 76%,transparent);
+    }
+    .art {
+      width:min( min(68vw, 590px), 52svh ); max-height:52svh;
+      display:grid; place-items:center; position:relative; perspective:1000px;
+      margin:0 auto -4px;
+    }
+    .art::after {
+      content:""; position:absolute; width:54%; height:7%; bottom:4%;
+      background:#ff5a1c; filter:blur(36px); opacity:.18; border-radius:50%;
+      animation:ember 5s ease-in-out infinite;
+    }
+    .phoenix {
+      display:block; width:100%; height:auto; max-height:52svh; object-fit:contain;
+      filter:drop-shadow(0 16px 28px rgba(0,0,0,.8)) drop-shadow(0 0 13px rgba(255,105,36,.12));
+      transform-origin:50% 55%; animation:phoenixFloat 6s ease-in-out infinite;
+      position:relative; z-index:1;
+    }
+    .type {
+      width:min( min(88vw, 900px), 68vh ); height:auto; display:block;
+      margin:clamp(0px, 1.2vh, 12px) auto 0;
+      filter:drop-shadow(0 0 16px rgba(255,255,255,.08));
+      animation:appear 1.2s .15s both;
+    }
+    .action { margin-top:clamp(24px,4vh,42px); animation:appear 1s .35s both; }
+    .upload {
+      appearance:none; border:1px solid rgba(255,255,255,.68); border-radius:999px;
+      background:rgba(255,255,255,.96); color:#090909; padding:13px 36px;
+      min-width:178px; font:600 15px "Vazirmatn",Tahoma,sans-serif;
+      cursor:pointer; position:relative; overflow:hidden; transition:transform .25s ease,background .25s ease,box-shadow .25s ease;
+      box-shadow:0 0 0 0 rgba(255,255,255,0);
+    }
+    .upload::before { content:""; position:absolute; inset:0; transform:translateX(-120%); background:linear-gradient(105deg,transparent,rgba(255,255,255,.65),transparent); transition:transform .65s ease; }
+    .upload:hover { transform:translateY(-3px); background:#fff; box-shadow:0 10px 34px rgba(255,255,255,.12); }
+    .upload:hover::before { transform:translateX(120%); }
+    .upload:active { transform:translateY(-1px) scale(.98); }
+    .hint { margin:15px 0 0; color:#777; font-size:11px; letter-spacing:.02em; }
+    @keyframes phoenixFloat {
+      0%,100% { transform:translate3d(0,0,0) rotateX(0deg) rotateZ(-.35deg) scale(1); }
+      50% { transform:translate3d(0,-12px,0) rotateX(1.5deg) rotateZ(.35deg) scale(1.012); }
+    }
+    @keyframes ember { 0%,100%{opacity:.12;transform:scale(.86)} 50%{opacity:.25;transform:scale(1.12)} }
+    @keyframes appear { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+    @media (min-width:900px) and (min-height:700px) {
+      .art { width:min( min(48vw, 570px), 54svh ); }
+      .type { width:min( min(72vw, 850px), 62vh ); }
+    }
+    @media (max-width:600px) {
+      .page { padding:20px 14px 26px; }
+      .art { width:min(88vw, 440px); max-height:48svh; margin-bottom:4px; }
+      .phoenix { max-height:48svh; }
+      .type { width:min(94vw, 620px); margin-top:10px; }
+      .action { margin-top:28px; }
+      .upload { min-width:170px; padding:12px 30px; }
+    }
+    @media (max-height:650px) {
+      .page { padding-top:10px; padding-bottom:14px; }
+      .art { width:min( min(43vw, 400px), 43svh ); max-height:43svh; }
+      .phoenix { max-height:43svh; }
+      .type { width:min( min(68vw, 700px), 42vh ); }
+      .action { margin-top:14px; }
+      .hint { display:none; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="art" aria-label="نماد ققنوس جشنواره">
+      <img class="phoenix" src="assets/phoenix.webp" alt="نماد ققنوس جشنواره">
+    </div>
+    <img class="type" src="assets/festival-type.webp" alt="تایپوگرافی جشنواره ققنوس">
+    <div class="action">
+      <button class="upload" type="button"
+        data-tally-open="OQ0ERR"
+        data-tally-layout="modal"
+        data-tally-hide-title="1">بارگذاری اثر</button>
+      <p class="hint">برای ثبت و ارسال اثر، دکمه را انتخاب کنید</p>
+    </div>
+  </main>
+</body>
+</html>
